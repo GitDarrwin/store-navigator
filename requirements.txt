@@ -1,0 +1,101 @@
+# Node.js Requirements for Store Navigator
+
+## System Requirements
+- Node.js >= 18.0.0
+- npm >= 8.0.0
+- Git
+
+## Backend Dependencies (Production)
+cors@^2.8.5
+express@^4.18.2
+multer@^1.4.5-lts.1
+tesseract.js@^5.0.4
+uuid@^9.0.0
+
+## Backend Development Dependencies
+@types/cors@^2.8.15
+@types/express@^4.17.21
+@types/multer@^1.4.10
+@types/node@^20.10.0
+@types/uuid@^9.0.7
+ts-node-dev@^2.0.0
+typescript@^5.3.2
+
+## Frontend Dependencies (Production)
+axios@^1.6.2
+lucide-react@^0.294.0
+react@^18.2.0
+react-dom@^18.2.0
+react-router-dom@^6.20.1
+
+## Frontend Development Dependencies
+@types/react@^18.2.39
+@types/react-dom@^18.2.17
+@vitejs/plugin-react@^4.2.0
+autoprefixer@^10.4.16
+postcss@^8.4.32
+tailwindcss@^3.3.6
+typescript@^5.3.2
+vite@^5.0.4
+
+## Root Development Dependencies
+concurrently@^8.2.2
+
+## Installation Commands
+
+### Backend
+cd backend && npm install
+
+### Frontend  
+cd frontend && npm install
+
+### Root (for dev scripts)
+npm install
+
+## Alternative Installation Methods
+
+### Using Yarn
+yarn install
+
+### Using pnpm
+pnpm install
+
+### Using Docker
+docker build -t store-navigator .
+
+## Platform-Specific Notes
+
+### Windows
+- Ensure Node.js is added to PATH
+- May need Windows Build Tools for some native dependencies
+- Use PowerShell or Git Bash for commands
+
+### macOS
+- Install Xcode Command Line Tools: `xcode-select --install`
+- Consider using Homebrew for Node.js: `brew install node`
+
+### Linux (Ubuntu/Debian)
+```bash
+# Install Node.js via NodeSource
+curl -fsSL https://deb.nodesource.com/setup_18.x | sudo -E bash -
+sudo apt-get install -y nodejs
+
+# Install build essentials
+sudo apt-get install -y build-essential
+```
+
+## Security Considerations
+
+### File Upload Security
+- Files are stored in `backend/uploads/` directory
+- File size limited by MAX_FILE_SIZE environment variable
+- Only specific file types accepted (.txt, .jpg, .png, etc.)
+
+### CORS Configuration
+- Configured to accept requests from frontend URL
+- Update FRONTEND_URL environment variable for production
+
+### Data Validation
+- Input sanitization for shopping lists
+- File type validation for uploads
+- Error handling for malformed requests
